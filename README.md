@@ -86,10 +86,10 @@ NeuralFacialAnimation/
      └─ siren
 ```
 
-### Pretrained model
-Download a pretrained checkpoint from [Releases](https://github.com/chacorp/PDB/releases) and extract it into `ckpts/`. Two cage sizes are available:
+### Pretrained model (Updated!)
+Download a pretrained checkpoint from [Releases](https://github.com/chacorp/PDB/releases) and extract it into `ckpts/`. Two control point sizes are available:
 
-| File | `num_cage_v` |
+| File | `num_cage_v`(= number of control points) |
 |------|--------------|
 | `PDB-model-512.zip` | 512 |
 | `PDB-model-64.zip`  | 64  |
