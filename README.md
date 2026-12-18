@@ -61,7 +61,7 @@ The directory structure should look like this:
 ```text
 NeuralFacialAnimation/
   ├─ assets/
-  ├─ ckpts/PDB-model/     # pretrained model (Releases)
+  ├─ ckpts/PDB-model-512/ # pretrained model (Releases)
   ├─ ckpts_CBD/           # trained model checkpoints
   ├─ notebook/
   ├─ render/
@@ -87,13 +87,22 @@ NeuralFacialAnimation/
 ```
 
 ### Pretrained model
-Download the pretrained checkpoint from [Releases](https://github.com/chacorp/PDB/releases) and extract it into `ckpts/`:
+Download a pretrained checkpoint from [Releases](https://github.com/chacorp/PDB/releases) and extract it into `ckpts/`. Two cage sizes are available:
+
+| File | `num_cage_v` |
+|------|--------------|
+| `PDB-model-512.zip` | 512 |
+| `PDB-model-64.zip`  | 64  |
+
 ```bash
 mkdir -p ckpts
-wget https://github.com/chacorp/PDB/releases/download/v1.0/PDB-model.zip -P ckpts
-unzip ckpts/PDB-model.zip -d ckpts
+wget https://github.com/chacorp/PDB/releases/download/v1.1/PDB-model-512.zip -P ckpts
+unzip ckpts/PDB-model-512.zip -d ckpts
+# or
+wget https://github.com/chacorp/PDB/releases/download/v1.1/PDB-model-64.zip -P ckpts
+unzip ckpts/PDB-model-64.zip -d ckpts
 ```
-This yields `ckpts/PDB-model/` containing `model_best.pth`, `opts.json` and `train_opts.yml`.
+This yields `ckpts/PDB-model-512/` (or `ckpts/PDB-model-64/`) containing `model_best.pth`, `opts.json` and `train_opts.yml`. `num_cage_v` is read from `train_opts.yml` in that folder, so no extra flag is needed for the cage size (still pass `--version 5`, see [Evaluation](#5-evaluation)).
 
 
 ## 2. Data Preparation
